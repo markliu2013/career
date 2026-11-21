@@ -1,7 +1,7 @@
 name: career acr image
 
 # 触发条件：push 到 main 且影响镜像内容的文件有改动；也支持手动触发。
-# 与 docker-image.yml（Docker Hub）保持一致的触发范围，两个镜像内容始终同源。
+# 统一由该 workflow 构建并推送阿里云 ACR 镜像。
 on:
   workflow_dispatch:
   push:
@@ -51,7 +51,7 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: .
-          # 与 Docker Hub 镜像保持一致：仅两种主流架构，其余架构无实际用户
+          # 仅推送两种主流架构，其余架构无实际用户
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
