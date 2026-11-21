@@ -1,0 +1,54 @@
+# 构建上下文 = 仓库根目录（根 Dockerfile 在这里 build）。
+# 目标：① 只把 Dockerfile 需要 COPY 的内容送进 daemon；② 本地依赖/构建产物与运行期数据不进镜像。
+# 注意：这里的模式相对 context 根匹配，`data` 只排除根目录的 data/，
+# 排除 backend/data 必须显式写 `backend/data`。
+
+# ---- VCS / IDE / 本地工具 ----
+.git
+.github
+.idea
+.vscode
+.claude
+.workbuddy
+**/.idea
+**/.vscode
+**/.claude
+**/*.iml
+*.log
+
+# ---- 前端：源码要进上下文（fe-builder 会 COPY web-pc），依赖与旧产物不要 ----
+**/node_modules
+web-pc/dist
+
+# ---- 后端构建产物/运行期数据：镜像内重新构建，本地 target 不进上下文 ----
+backend/target
+backend/config
+backend/data
+backend/backups
+data
+config
+backups
+**/*.mv.db
+**/*.lock.db
+**/*.trace.db
+**/db-config.properties
+
+# 根 Dockerfile 会在镜像内重新构建前端，并先清空 public/ 再拷贝，
+# 仓库里若有预构建快照不进上下文，避免残留旧 hash 文件。
+backend/src/main/resources/public
+
+# ---- Flutter 工程：根 Dockerfile 只用 backend + web-pc，App 端整体不进上下文 ----
+flutter
+
+# ---- 非构建必需内容 / 本地密钥 ----
+docs
+help
+README.md
+AGENT.md
+CLAUDE.md
+backend/CLAUDE.md
+backend/AGENTS.md
+backend/.gitignore
+**/.env
+**/.env.*
+**/*.env

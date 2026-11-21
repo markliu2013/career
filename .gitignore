@@ -1,0 +1,33 @@
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary
+*.tmp
+*.swp
+
+.workbuddy
+
+# 环境变量 / 本地密钥：.env 一律不入库，需要给别人看结构就提交 .env.example
+.env
+.env.*
+!.env.example
+
+# 运行期数据
+/data/
+/config/
+/backups/
+
+# 构建产物
+backend/target/
+web-pc/node_modules/
+web-pc/dist/
+flutter/build/
+flutter/.dart_tool/
