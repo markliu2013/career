@@ -24,7 +24,7 @@ AI 驱动的个人职业资产与求职管理平台。
 
 已完成最小可运行骨架：
 
-- `backend/`：Spring Boot 3.4.3 / Java 21，`GET /api/version` 返回 `{"version":"0.1.1"}`。
+- `backend/`：Spring Boot 3.4.3 / Java 21，`GET /api/version` 返回 `{"version":"0.1.2"}`。
 - `web-pc/`：Vite + React（无 UI 框架），页面展示后端返回的版本号。
 
 启动方式：
