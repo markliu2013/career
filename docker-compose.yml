@@ -1,0 +1,9 @@
+# 部署到 Linux 服务器时复制到 /opt/career/docker-compose.yml
+# TAG 由 GitHub Actions 的 deploy job 通过环境变量传入，固定为镜像 sha，避免 latest 漂移。
+services:
+  career:
+    image: registry.cn-hangzhou.aliyuncs.com/moneynote-career/career:${TAG:-latest}
+    container_name: career
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

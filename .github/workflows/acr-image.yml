@@ -65,3 +65,33 @@ jobs:
           # 复用 GitHub Actions 缓存，二次构建可跳过 pnpm/maven 依赖下载
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  # 镜像推送成功后，SSH 到服务器拉取同一个 sha 的镜像并重建容器。
+  # 服务器无需提前 docker login：账号密码由 secrets 通过 envs 安全传入，
+  # 并用 --password-stdin 避免密码出现在命令行或日志里。
+  deploy:
+    name: Deploy to Linux server
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1
+        env:
+          ACR_REGISTRY: ${{ env.ACR_REGISTRY }}
+          ACR_USERNAME: ${{ secrets.ACR_USERNAME }}
+          ACR_PASSWORD: ${{ secrets.ACR_PASSWORD }}
+          TAG: ${{ github.sha }}
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          envs: ACR_REGISTRY,ACR_USERNAME,ACR_PASSWORD,TAG
+          script: |
+            set -e
+            cd /opt/career
+            printf '%s' "$ACR_PASSWORD" | docker login "$ACR_REGISTRY" --username "$ACR_USERNAME" --password-stdin
+            export TAG
+            docker compose pull career
+            docker compose up -d --remove-orphans career
+            curl -fsS http://127.0.0.1:8080/api/version
+            docker image prune -f
