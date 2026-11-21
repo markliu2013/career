@@ -93,5 +93,23 @@ jobs:
             export TAG
             docker compose pull career
             docker compose up -d --remove-orphans career
-            curl -fsS http://127.0.0.1:8080/api/version
+            # 容器已 Started 不代表应用已就绪，给 Spring Boot 最多 60 秒启动时间
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:8080/api/version; then
+                break
+              fi
+              if [ "$i" -eq 30 ]; then
+                echo "health check failed after 60s"
+                docker logs career --tail 100
+                exit 1
+              fi
+              sleep 2
+            done
+            # 清掉构建残留的悬空层；旧版本 sha 镜像单独处理，只保留最近 3 个
             docker image prune -f
+            docker images registry.cn-hangzhou.aliyuncs.com/moneynote-career/career \
+              --format '{{.CreatedAt}} {{.ID}}' \
+              | sort -k1,4 -r \
+              | tail -n +4 \
+              | awk '{print $5}' \
+              | xargs -r docker rmi || true
