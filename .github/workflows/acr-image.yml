@@ -22,8 +22,8 @@ concurrency:
 
 env:
   ACR_REGISTRY: registry.cn-hangzhou.aliyuncs.com
-  # ACR 命名空间/仓库名：moneynote 命名空间下的 career 仓库
-  ACR_REPOSITORY: moneynote/career
+  # ACR 命名空间/仓库名：moneynote-career 命名空间下的 career 仓库
+  ACR_REPOSITORY: moneynote-career/career
 
 jobs:
   build:
