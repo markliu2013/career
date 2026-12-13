@@ -1,19 +1,31 @@
 import { useEffect, useState } from 'react'
-import { getVersion } from './api/version.js'
+import { getCurrentUser, logout } from './api/auth.js'
+import { clearToken, getToken } from './api/http.js'
+import HomePage from './pages/HomePage.jsx'
+import LoginPage from './pages/LoginPage.jsx'
+import RegisterPage from './pages/RegisterPage.jsx'
 
 export default function App() {
-  const [version, setVersion] = useState(null)
-  const [error, setError] = useState(null)
+  // 本地有 token 时先校验再决定进哪个界面，避免刷新时闪一下登录页
+  const [status, setStatus] = useState(() => (getToken() ? 'checking' : 'guest'))
+  const [user, setUser] = useState(null)
+  const [view, setView] = useState('login')
 
   useEffect(() => {
-    let cancelled = false
+    if (!getToken()) return
 
-    getVersion()
-      .then((data) => {
-        if (!cancelled) setVersion(data.version)
+    let cancelled = false
+    getCurrentUser()
+      .then((current) => {
+        if (cancelled) return
+        setUser(current)
+        setStatus('authed')
       })
-      .catch((err) => {
-        if (!cancelled) setError(err.message)
+      .catch(() => {
+        // token 失效或后端不可用都退回登录页；token 在本地清除
+        if (cancelled) return
+        clearToken()
+        setStatus('guest')
       })
 
     return () => {
@@ -21,19 +33,33 @@ export default function App() {
     }
   }, [])
 
-  return (
-    <main className="page">
-      <h1>Career</h1>
-      <p className="subtitle">个人职业资产与求职管理平台</p>
+  function handleAuthed(result) {
+    setUser(result.user)
+    setStatus('authed')
+  }
 
-      <section className="version-card">
-        <span className="label">后端版本</span>
-        {error ? (
-          <span className="error">加载失败：{error}</span>
-        ) : (
-          <strong className="value">{version ?? '加载中…'}</strong>
-        )}
-      </section>
-    </main>
-  )
+  async function handleLogout() {
+    try {
+      await logout()
+    } catch {
+      // 登出接口失败不该把用户困在页面里，本地 token 已由 logout 清除
+    }
+    setUser(null)
+    setView('login')
+    setStatus('guest')
+  }
+
+  if (status === 'checking') {
+    return <div className="splash">正在恢复登录状态…</div>
+  }
+
+  if (status === 'authed') {
+    return <HomePage user={user} onLogout={handleLogout} />
+  }
+
+  if (view === 'register') {
+    return <RegisterPage onAuthed={handleAuthed} onSwitch={() => setView('login')} />
+  }
+
+  return <LoginPage onAuthed={handleAuthed} onSwitch={() => setView('register')} />
 }

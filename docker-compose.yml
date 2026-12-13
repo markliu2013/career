@@ -7,3 +7,6 @@ services:
     ports:
       - "8080:8080"
     restart: unless-stopped
+    volumes:
+      # H2 文件库落在 /app/data，不挂卷则每次重建容器都丢用户数据
+      - ./data:/app/data
