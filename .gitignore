@@ -25,9 +25,6 @@ Thumbs.db
 /config/
 /backups/
 
-# 本地 H2 数据库文件（backend 目录下运行 ./mvnw spring-boot:run 时生成）
-backend/data/
-
 # 构建产物
 backend/target/
 web-pc/node_modules/

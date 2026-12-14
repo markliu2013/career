@@ -23,11 +23,10 @@ AI 驱动的个人职业资产与求职管理平台。
 
 ## 当前状态
 
-已完成最小可运行骨架与账号体系：
+已完成最小可运行骨架：
 
-- `backend/`：Spring Boot 3.4.3 / Java 21，`GET /api/version` 返回 `{"version":"0.1.2"}`；注册、登录、登出、当前用户接口已实现，Bearer token + JPA 会话表，密码 BCrypt 存储。
-- `web-pc/`：Vite + React（无 UI 框架），登录 / 注册页 + 登录后的空工作区，刷新页面可恢复登录态。
-- 数据默认落 H2 文件库 `backend/data/`（已 gitignore），生产可用 `SPRING_DATASOURCE_*` 覆盖为 MySQL / PostgreSQL。
+- `backend/`：Spring Boot 3.4.3 / Java 21，`GET /api/version` 返回 `{"version":"0.1.2"}`。
+- `web-pc/`：Vite + React（无 UI 框架），页面展示后端返回的版本号。
 
 启动方式：
 

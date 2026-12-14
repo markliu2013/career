@@ -5,22 +5,5 @@ spring:
   application:
     name: career-backend
 
-  # 默认 H2 文件库，本地开发零配置即可跑。
-  # 换 MySQL / PostgreSQL 只需用环境变量覆盖 url / username / password 并补对应驱动依赖，
-  # 代码层不使用方言专属 SQL，建表交给 Hibernate。
-  datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./data/career;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;AUTO_SERVER=TRUE}
-    username: ${SPRING_DATASOURCE_USERNAME:sa}
-    password: ${SPRING_DATASOURCE_PASSWORD:}
-
-  jpa:
-    hibernate:
-      ddl-auto: update
-    open-in-view: false
-    show-sql: false
-
 app:
   version: 0.1.2
-  auth:
-    # 登录会话有效期（天），过期后需重新登录
-    session-ttl-days: ${APP_AUTH_SESSION_TTL_DAYS:30}

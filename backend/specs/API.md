@@ -7,13 +7,6 @@
 | 方法 | 路径 | 响应 | 说明 |
 | --- | --- | --- | --- |
 | GET | `/api/version` | `{"version":"0.1.2"}` | 后端版本号，来自 `app.version` 配置 |
-| POST | `/api/auth/register` | `{"success":true,"data":{"accessToken":"...","user":{"id":1,"username":"..."}}}` | 注册，成功即登录 |
-| POST | `/api/auth/login` | 同上 | 登录，返回 Bearer token |
-| POST | `/api/auth/logout` | `{"success":true}` | 作废当前 token |
-| GET | `/api/auth/me` | `{"success":true,"data":{"id":1,"username":"..."}}` | 当前用户，用于刷新页面恢复登录态 |
-
-认证约定：除 `/api/version`、`/api/auth/register`、`/api/auth/login` 外，`/api/**` 均需
-`Authorization: Bearer <accessToken>`；缺失或失效返回 401，前端据此退回登录页。
 
 ## 规划中的资源
 

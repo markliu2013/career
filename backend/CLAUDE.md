@@ -36,13 +36,7 @@ Docker 相关文件统一放仓库根目录。
 ## 已实现接口
 
 - `GET /api/version` → `{"version":"0.1.2"}`，版本号来自 `application.yml` 的 `app.version`，与 `pom.xml` 版本保持一致。
-- `POST /api/auth/register` / `POST /api/auth/login` → `{success, data:{accessToken, user:{id, username}}}`
-- `GET /api/auth/me` → 当前用户；`POST /api/auth/logout` → 作废当前 token
-- 除 `/api/version`、注册、登录外，`/api/**` 需 `Authorization: Bearer <token>`，由 `AuthInterceptor` 校验并写入 `CurrentUserHolder`。
 
 ## 当前开发状态
 
-- 已落地：`pom.xml`、Maven Wrapper、`CareerApplication`、版本接口、统一响应封装与全局异常、用户注册登录与会话（JPA + BCrypt + Bearer token）。
-- 数据库：默认 H2 文件库（`./data/career`），可用 `SPRING_DATASOURCE_URL/USERNAME/PASSWORD` 覆盖为 MySQL / PostgreSQL，代码层不使用方言专属 SQL。
-- 尚未引入：Spring AI、职业资产各能力域。
-- 每完成一个任务，把对后续有价值的内容写入仓库根 `docs/后端经验.md`。
+最小骨架已落地：`pom.xml`、Maven Wrapper、`CareerApplication`、版本接口。数据库、认证、AI 尚未引入；统一响应封装等基础层随第一个业务接口一起设计。每完成一个任务，把对后续有价值的内容写入仓库根 `docs/后端经验.md`。
