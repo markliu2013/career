@@ -1,9 +1,0 @@
-server:
-  port: 8080
-
-spring:
-  application:
-    name: career-backend
-
-app:
-  version: 0.1.2

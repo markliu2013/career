@@ -35,7 +35,7 @@ Docker 相关文件统一放仓库根目录。
 
 ## 已实现接口
 
-- `GET /api/version` → `{"version":"0.1.2"}`，版本号来自 `application.yml` 的 `app.version`，与 `pom.xml` 版本保持一致。
+- `GET /api/version` → `{"version":"0.1.2"}`，版本号来自 `application.properties` 的 `app.version`，与 `pom.xml` 版本保持一致。
 
 ## 当前开发状态
 
