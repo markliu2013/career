@@ -28,8 +28,9 @@ public class Education {
     private String school;
 
     /** 学历 */
-    @Column(length = 100, nullable = false)
-    private String degree;
+    @Convert(converter = DegreeConverter.class)
+    @Column(nullable = false)
+    private Degree degree;
 
     /** 专业 */
     @Column(length = 255)
