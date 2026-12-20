@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Theme · Dark「夜读」
+   --------------------------------------------------------------------------
+   深色不是简单反色，而是「深夜书房」：暖炭底而非纯黑，松绿降饱和提亮，琥珀保持温度。
+   只覆盖语义 Token 与少数组件级映射，组件本身不感知主题（docs/视觉定位.md §4.6）。
+   ========================================================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---------- 背景 ---------- */
+  --color-bg-page: #161513;
+  --color-bg-container: #1F1D1A;
+  --color-bg-subtle: #272420;
+  --color-bg-elevated: #272420;
+  --color-bg-hover: #272420;
+  --color-bg-active: #35312B;
+  --color-bg-disabled: #272420;
+
+  /* ---------- 文字 ---------- */
+  --color-text-primary: #F2EEE6;
+  --color-text-secondary: #B3AB9D;
+  --color-text-tertiary: #8A8377;
+  --color-text-disabled: #6A6459;
+  --color-text-inverse: #161513;
+  --color-text-link: var(--color-primary);
+
+  /* ---------- 边框 ---------- */
+  --color-border: #35312B;
+  --color-border-strong: #48423A;
+  --color-border-hover: #5A5348;
+  --color-border-disabled: #35312B;
+
+  /* ---------- 品牌主色 · 常青 Pine（降饱和提亮，用于文字 / 图标 / 链接） ---------- */
+  --color-primary: #5FA88C;
+  --color-primary-hover: #74B99E;
+  --color-primary-soft: #1B2E27;
+  --color-primary-border: #2C4C3D;
+  --color-on-primary: #0E2B23;
+
+  /* ---------- 点缀色 · 琥珀铜 Brass ---------- */
+  --color-accent: #DFB772;
+  --color-accent-text: #DFB772;
+  --color-accent-soft: #3A2F1C;
+  --color-accent-border: #5C4723;
+
+  /* ---------- 语义色 ---------- */
+  --color-success: #6FC79B;
+  --color-success-bg: #1B2E25;
+  --color-success-border: #2C4C3D;
+
+  --color-warning: #E0B25E;
+  --color-warning-bg: #302617;
+  --color-warning-border: #4D3D22;
+
+  --color-danger: #E58A79;
+  --color-danger-bg: #33201C;
+  --color-danger-border: #55322B;
+  --color-on-danger: #1F1412;
+
+  --color-info: #86B6D3;
+  --color-info-bg: #1C2A33;
+  --color-info-border: #2F4757;
+
+  /* ---------- 焦点 ---------- */
+  --color-focus-ring: rgba(95, 168, 140, 0.32);
+  --color-danger-ring: rgba(229, 138, 121, 0.28);
+
+  /* ---------- 数据可视化色序 ---------- */
+  --chart-1: #5FA88C;
+  --chart-2: #DFB772;
+  --chart-3: #86B6D3;
+  --chart-4: #97C1AE;
+  --chart-5: #ECD3A4;
+  --chart-6: #B3AB9D;
+
+  /* ---------- 阴影（深底用纯黑，避免暖墨色发灰） ---------- */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.50);
+  --shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.58);
+
+  /* ---------- 组件级映射（颜色） ----------
+     深色下主按钮 / 危险按钮的底色不跟随 --color-primary / --color-danger（那两个是文字色），
+     按 docs/视觉定位.md §4.6 单独指定。 */
+  --button-primary-bg: #3A8067;
+  --button-primary-bg-hover: #438E74;
+  --button-primary-bg-active: #33725D;
+  --button-primary-text: #FFFFFF; /* 纯白：#FAF8F4 在 #3A8067 上为 4.43:1，白色为 4.70:1，满足 AA */
+
+  --button-danger-bg: #C14E38;
+  --button-danger-bg-hover: #CE5A43;
+  --button-danger-bg-active: #A9432F;
+  --button-danger-text: #FFFFFF;
+}

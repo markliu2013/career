@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Theme · Light「纸与墨」
+   --------------------------------------------------------------------------
+   第二层：Semantic Tokens（语义色）。表达用途，不表达颜色本身；
+   全部引用 Primitive 色阶（tokens/primitives.css），是默认主题。
+   组件与页面只允许引用 --color-* / --button-* 等语义与组件 Token。
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ---------- 背景 ---------- */
+  --color-bg-page: var(--stone-50);        /* 暖纸底 #FAF8F4 */
+  --color-bg-container: #FFFFFF;           /* 卡片 / 输入框 */
+  --color-bg-subtle: var(--stone-100);     /* 浅分区 #F4F1EA */
+  --color-bg-elevated: #FFFFFF;            /* 浮层：Dropdown / Modal */
+  --color-bg-hover: var(--stone-100);      /* 次级 / 文字按钮悬停 */
+  --color-bg-active: var(--stone-200);     /* 次级 / 文字按钮按下 */
+  --color-bg-disabled: var(--stone-100);
+
+  /* ---------- 文字 ---------- */
+  --color-text-primary: var(--stone-900);   /* 暖墨 #1D1B18，不用纯黑 */
+  --color-text-secondary: var(--stone-700); /* #504B42 */
+  --color-text-tertiary: var(--stone-600);  /* #746C5F，仅作三级信息 */
+  --color-text-disabled: var(--stone-400);  /* 占位 / 禁用 #B3AB9C */
+  --color-text-inverse: var(--stone-50);    /* 深底上的纸白字 */
+  --color-text-link: var(--color-primary);
+
+  /* ---------- 边框 ---------- */
+  --color-border: var(--stone-200);         /* 普通分隔 / 卡片边框 #E8E3D9 */
+  --color-border-strong: var(--stone-300);  /* 输入框 / 次级按钮边框 #D6CFC2 */
+  --color-border-hover: var(--stone-400);   /* 输入框悬停 */
+  --color-border-disabled: var(--stone-200);
+
+  /* ---------- 品牌主色 · 常青 Pine ---------- */
+  --color-primary: var(--pine-600);         /* #1F5F4C */
+  --color-primary-hover: var(--pine-700);   /* #184B3C */
+  --color-primary-soft: var(--pine-50);     /* #F1F7F3，浅底只用色阶，不用半透明叠加 */
+  --color-primary-border: var(--pine-200);  /* #C4DCD0 */
+  --color-on-primary: var(--stone-50);      /* 主色底上的字 #FAF8F4 */
+
+  /* ---------- 点缀色 · 琥珀铜 Brass（面积 ≤ 5%） ---------- */
+  --color-accent: var(--brass-500);         /* #B47F2B */
+  --color-accent-text: var(--brass-700);    /* #744E1B，白底文字一律用 brass-700 */
+  --color-accent-soft: var(--brass-100);    /* #F6E9D0 */
+  --color-accent-border: var(--brass-200);  /* #ECD3A4 */
+
+  /* ---------- 语义色（低饱和暖调，仅用于状态） ---------- */
+  --color-success: #1E7550;
+  --color-success-bg: #E8F4EE;
+  --color-success-border: #BFDDCC;
+
+  --color-warning: #96631A;
+  --color-warning-bg: #FAF0DC;
+  --color-warning-border: #EAD3A3;
+
+  --color-danger: #B23B2A;
+  --color-danger-bg: #FBEAE6;
+  --color-danger-border: #F0C7BE;
+  --color-on-danger: var(--stone-50);
+
+  --color-info: #2C5D7C;
+  --color-info-bg: #E9F1F6;
+  --color-info-border: #C5D9E5;
+
+  /* ---------- 焦点 ---------- */
+  --color-focus-ring: rgba(31, 95, 76, 0.22);
+  --color-danger-ring: rgba(178, 59, 42, 0.18);
+
+  /* ---------- 数据可视化色序（细线、直接标注、无渐变） ---------- */
+  --chart-1: #1F5F4C;
+  --chart-2: #B47F2B;
+  --chart-3: #2C5D7C;
+  --chart-4: #97C1AE;
+  --chart-5: #DFB772;
+  --chart-6: #8A8273;
+
+  /* ---------- 组件级映射（颜色） ----------
+     仅 Light / Dark 映射不同的组件 Token 放在主题里；
+     尺寸、圆角、字重等与主题无关的组件 Token 见 tokens/components.css。 */
+  --button-primary-bg: var(--color-primary);
+  --button-primary-bg-hover: var(--color-primary-hover);
+  --button-primary-bg-active: var(--pine-800);
+  --button-primary-text: var(--color-on-primary);
+
+  --button-danger-bg: var(--color-danger);
+  --button-danger-bg-hover: #9C3223;
+  --button-danger-bg-active: #832A1E;
+  --button-danger-text: var(--color-on-danger);
+}

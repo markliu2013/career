@@ -6,7 +6,7 @@
 
 | 方法 | 路径 | 响应 | 说明 |
 | --- | --- | --- | --- |
-| GET | `/api/version` | `{"version":"0.1.2"}` | 后端版本号，来自 `app.version` 配置 |
+| GET | `/api/version` | `{"success":true,"data":{"version":"0.1.3"}}` | 后端版本号（统一响应封装） |
 
 ## 规划中的资源
 

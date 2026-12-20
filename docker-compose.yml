@@ -5,5 +5,5 @@ services:
     image: registry.cn-hangzhou.aliyuncs.com/moneynote-career/career:${TAG:-latest}
     container_name: career
     ports:
-      - "8080:8080"
+      - "8080:8083"
     restart: unless-stopped

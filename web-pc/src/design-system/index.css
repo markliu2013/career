@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Design System 入口样式
+   顺序：tokens（变量定义）→ themes（语义色）→ styles（reset + global）
+   组件样式由各组件自行 import（见 components/*）。
+   ========================================================================== */
+
+@import "./tokens/index.css";
+@import "./themes/light.css";
+@import "./themes/dark.css";
+@import "./styles/index.css";

@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Button · 基础按钮
+   颜色与尺寸全部来自 Component Token（tokens/components.css、themes/*.css）
+   ========================================================================== */
+
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  height: var(--button-height-md);
+  padding: 0 var(--button-padding-x-md);
+  font-family: var(--font-sans);
+  font-size: var(--button-font-size-md);
+  font-weight: var(--button-font-weight);
+  line-height: 1;
+  letter-spacing: var(--letter-spacing-normal);
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.ds-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-button:disabled {
+  cursor: not-allowed;
+}
+
+.ds-button.is-loading {
+  cursor: progress;
+}
+
+/* ---------- 尺寸 ---------- */
+.ds-button--sm {
+  height: var(--button-height-sm);
+  padding: 0 var(--button-padding-x-sm);
+  font-size: var(--button-font-size-sm);
+}
+
+.ds-button--lg {
+  height: var(--button-height-lg);
+  padding: 0 var(--button-padding-x-lg);
+  font-size: var(--button-font-size-lg);
+}
+
+/* ---------- Primary ---------- */
+.ds-button--primary {
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+
+.ds-button--primary:hover:not(:disabled) {
+  background: var(--button-primary-bg-hover);
+}
+
+.ds-button--primary:active:not(:disabled) {
+  background: var(--button-primary-bg-active);
+}
+
+/* ---------- Secondary ---------- */
+.ds-button--secondary {
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border-color: var(--button-secondary-border);
+}
+
+.ds-button--secondary:hover:not(:disabled) {
+  background: var(--button-secondary-bg-hover);
+}
+
+.ds-button--secondary:active:not(:disabled) {
+  background: var(--button-secondary-bg-active);
+}
+
+/* ---------- Danger ---------- */
+.ds-button--danger {
+  background: var(--button-danger-bg);
+  color: var(--button-danger-text);
+}
+
+.ds-button--danger:hover:not(:disabled) {
+  background: var(--button-danger-bg-hover);
+}
+
+.ds-button--danger:active:not(:disabled) {
+  background: var(--button-danger-bg-active);
+}
+
+/* ---------- Text ---------- */
+.ds-button--text {
+  background: transparent;
+  color: var(--button-text-color);
+  padding-left: var(--button-padding-x-text);
+  padding-right: var(--button-padding-x-text);
+}
+
+.ds-button--text:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.ds-button--text:active:not(:disabled) {
+  background: var(--color-bg-active);
+}
+
+/* ---------- Disabled（loading 时保持原色，不置灰） ---------- */
+.ds-button--primary:disabled:not(.is-loading),
+.ds-button--secondary:disabled:not(.is-loading),
+.ds-button--danger:disabled:not(.is-loading) {
+  background: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+  border-color: var(--color-border-disabled);
+}
+
+.ds-button--text:disabled:not(.is-loading) {
+  background: transparent;
+  color: var(--color-text-disabled);
+}
+
+/* ---------- Loading ---------- */
+.ds-button__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ds-button__spinner {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  border-radius: var(--radius-full);
+  animation: ds-spin 600ms linear infinite;
+}
+
+@keyframes ds-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

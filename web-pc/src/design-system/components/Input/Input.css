@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Input · 基础输入框与字段结构（label + 控件 + 提示）
+   ========================================================================== */
+
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-gap);
+  min-width: 0;
+}
+
+.ds-field__label {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--field-label-color);
+}
+
+.ds-field__message {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  color: var(--field-message-color);
+}
+
+.ds-field__message.is-error {
+  color: var(--color-danger);
+}
+
+.ds-input {
+  width: 100%;
+  height: var(--input-height-md);
+  padding: 0 var(--input-padding-x-md);
+  font-family: var(--font-sans);
+  font-size: var(--input-font-size);
+  line-height: var(--line-height-body);
+  color: var(--color-text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--input-radius);
+  appearance: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.ds-input::placeholder {
+  color: var(--input-placeholder);
+  opacity: 1;
+}
+
+.ds-input:hover:not(:disabled):not(:focus) {
+  border-color: var(--input-border-hover);
+}
+
+.ds-input:focus {
+  outline: none;
+  border-color: var(--input-border-focus);
+  box-shadow: var(--input-ring-focus);
+}
+
+.ds-input.is-invalid {
+  border-color: var(--input-border-invalid);
+}
+
+.ds-input.is-invalid:focus {
+  box-shadow: var(--input-ring-invalid);
+}
+
+.ds-input:disabled {
+  background: var(--input-bg-disabled);
+  color: var(--color-text-disabled);
+  border-color: var(--color-border-disabled);
+  cursor: not-allowed;
+}
+
+.ds-input--sm {
+  height: var(--input-height-sm);
+  padding: 0 var(--input-padding-x-sm);
+  font-size: var(--font-size-small);
+}
+
+.ds-input--lg {
+  height: var(--input-height-lg);
+  padding: 0 var(--input-padding-x-lg);
+}

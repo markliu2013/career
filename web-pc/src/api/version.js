@@ -5,5 +5,10 @@ export async function getVersion() {
     throw new Error(`HTTP ${response.status}`)
   }
 
-  return response.json()
+  const body = await response.json()
+  if (!body.success) {
+    throw new Error(body.message || '请求失败')
+  }
+
+  return body.data
 }

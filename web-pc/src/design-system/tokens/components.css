@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Component Tokens · 组件级变量
+   --------------------------------------------------------------------------
+   第三层：组件 Token，全部引用 Semantic Token，不出现原始色值。
+   仅与主题无关的组件 Token 放在这里（尺寸、圆角、内边距、字重、引用语义色的颜色）；
+   同一组件在 Light / Dark 下映射不同的颜色（主按钮、危险按钮）放在 themes/*.css。
+   声明在 `:root, [data-theme]` 上：嵌套的 data-theme 区域（如 Playground 的主题对照）
+   也能按自身主题重新计算。
+   ========================================================================== */
+
+:root,
+[data-theme] {
+  /* ---------- Focus ---------- */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+
+  /* ---------- Button ---------- */
+  --button-radius: var(--radius-md);
+  --button-font-weight: var(--font-weight-medium);
+  --button-gap: var(--spacing-2);
+  --button-height-sm: 28px;
+  --button-height-md: 36px;
+  --button-height-lg: 44px;
+  --button-padding-x-sm: var(--spacing-3);
+  --button-padding-x-md: var(--spacing-4);
+  --button-padding-x-lg: var(--spacing-5);
+  --button-padding-x-text: var(--spacing-2);
+  --button-font-size-sm: var(--font-size-small);
+  --button-font-size-md: var(--font-size-body);
+  --button-font-size-lg: var(--font-size-title);
+  --button-secondary-bg: var(--color-bg-container);
+  --button-secondary-bg-hover: var(--color-bg-hover);
+  --button-secondary-bg-active: var(--color-bg-active);
+  --button-secondary-text: var(--color-text-primary);
+  --button-secondary-border: var(--color-border-strong);
+  --button-text-color: var(--color-text-link);
+  /* --button-primary-* 与 --button-danger-* 的颜色见 themes/light.css、themes/dark.css */
+
+  /* ---------- Field（表单字段：标签 + 控件 + 提示） ---------- */
+  --field-gap: var(--spacing-2);
+  --field-label-color: var(--color-text-secondary);
+  --field-message-color: var(--color-text-tertiary);
+
+  /* ---------- Input ---------- */
+  --input-radius: var(--radius-md);
+  --input-height-sm: 28px;
+  --input-height-md: 36px;
+  --input-height-lg: 44px;
+  --input-padding-x-sm: var(--spacing-3);
+  --input-padding-x-md: var(--spacing-3);
+  --input-padding-x-lg: var(--spacing-4);
+  --input-font-size: var(--font-size-body);
+  --input-bg: var(--color-bg-container);
+  --input-bg-disabled: var(--color-bg-disabled);
+  --input-border: var(--color-border-strong);
+  --input-border-hover: var(--color-border-hover);
+  --input-border-focus: var(--color-primary);
+  --input-border-invalid: var(--color-danger);
+  --input-placeholder: var(--color-text-disabled);
+  --input-ring-focus: 0 0 0 3px var(--color-focus-ring);
+  --input-ring-invalid: 0 0 0 3px var(--color-danger-ring);
+
+  /* ---------- Card ---------- */
+  --card-bg: var(--color-bg-container);
+  --card-border: var(--color-border);
+  --card-radius: var(--radius-lg);
+  --card-shadow: var(--shadow-xs);
+  --card-padding-sm: var(--spacing-4);
+  --card-padding-md: var(--spacing-6);
+  --card-padding-lg: var(--spacing-8);
+  --card-header-gap: var(--spacing-1);
+  --card-section-gap: var(--spacing-4);
+
+  /* ---------- Tag ---------- */
+  --tag-radius: var(--radius-sm);
+  --tag-height-sm: 20px;
+  --tag-height-md: 24px;
+  --tag-padding-x-sm: 6px;
+  --tag-padding-x-md: var(--spacing-2);
+  --tag-font-size: var(--font-size-caption);
+  --tag-font-weight: var(--font-weight-medium);
+
+  --tag-neutral-bg: var(--color-bg-subtle);
+  --tag-neutral-text: var(--color-text-secondary);
+  --tag-neutral-border: var(--color-border);
+
+  --tag-primary-bg: var(--color-primary-soft);
+  --tag-primary-text: var(--color-primary);
+  --tag-primary-border: var(--color-primary-border);
+
+  --tag-accent-bg: var(--color-accent-soft);
+  --tag-accent-text: var(--color-accent-text);
+  --tag-accent-border: var(--color-accent-border);
+
+  --tag-success-bg: var(--color-success-bg);
+  --tag-success-text: var(--color-success);
+  --tag-success-border: var(--color-success-border);
+
+  --tag-warning-bg: var(--color-warning-bg);
+  --tag-warning-text: var(--color-warning);
+  --tag-warning-border: var(--color-warning-border);
+
+  --tag-danger-bg: var(--color-danger-bg);
+  --tag-danger-text: var(--color-danger);
+  --tag-danger-border: var(--color-danger-border);
+
+  --tag-info-bg: var(--color-info-bg);
+  --tag-info-text: var(--color-info);
+  --tag-info-border: var(--color-info-border);
+
+  /* ---------- Logo ---------- */
+  --logo-gap: var(--spacing-2);
+  --logo-wordmark-size: var(--font-size-h3);
+}

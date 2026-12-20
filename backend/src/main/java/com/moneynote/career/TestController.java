@@ -12,7 +12,7 @@ import java.util.Map;
 @RestController
 public class TestController {
 
-    @RequestMapping(method = RequestMethod.GET, value = "version")
+    @RequestMapping(method = RequestMethod.GET, value = "/api/version")
     public SimpleResponse handleVersion() {
         return new DataResponse<>(Map.of("version", "0.1.3"));
     }

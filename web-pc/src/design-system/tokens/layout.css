@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Layout Tokens · 布局与断点
+   --------------------------------------------------------------------------
+   侧栏 240（收起 64，像档案目录）· 顶栏 56（像页眉）· 内容最大 1440 · 页边距 24–32
+   长文阅读列宽 640–760px（约 36–44 个汉字），桌面端不铺满。
+   断点仅作文档与 JS 同步（tokens/breakpoints.js）；媒体查询中请直接写数值。
+   ========================================================================== */
+
+:root {
+  --layout-sidebar-width: 240px;
+  --layout-sidebar-collapsed-width: 64px;
+  --layout-header-height: 56px;
+  --layout-content-max-width: 1440px;
+  --layout-content-padding: 24px;
+  --layout-content-padding-lg: 32px;
+  --layout-reading-width: 720px;
+
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1440px;
+}

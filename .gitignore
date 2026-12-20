@@ -22,6 +22,7 @@ Thumbs.db
 
 # 运行期数据
 /data/
+backend/data/
 /config/
 /backups/
 

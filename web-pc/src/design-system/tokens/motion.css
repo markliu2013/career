@@ -1,0 +1,24 @@
+/* ==========================================================================
+   Motion Tokens · 动效
+   --------------------------------------------------------------------------
+   短、稳、服务反馈：120–240ms，cubic-bezier(0.2, 0, 0, 1)。
+   内容出现用 4px 上移 + 淡入；不使用弹跳、视差、发光。
+   全局在 prefers-reduced-motion 下关闭动效（见 styles/global.css）。
+   ========================================================================== */
+
+:root {
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --duration-slow: 240ms;
+
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-enter: cubic-bezier(0, 0, 0.2, 1);
+  --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* transition 简写片段：transition: background-color var(--transition-fast); */
+  --transition-fast: var(--duration-fast) var(--easing-standard);
+  --transition-normal: var(--duration-normal) var(--easing-standard);
+
+  /* 内容入场位移 */
+  --motion-rise: 4px;
+}

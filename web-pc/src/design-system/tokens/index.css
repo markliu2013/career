@@ -1,0 +1,14 @@
+/* ==========================================================================
+   Tokens 汇总入口（只含变量定义，不含任何选择器样式）
+   顺序：Primitive → 与主题无关的 Token → 组件 Token → 主题（Semantic）
+   ========================================================================== */
+
+@import "./primitives.css";
+@import "./typography.css";
+@import "./spacing.css";
+@import "./radius.css";
+@import "./shadows.css";
+@import "./motion.css";
+@import "./layout.css";
+@import "./z-index.css";
+@import "./components.css";

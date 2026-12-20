@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Typography Tokens · 字体体系
+   --------------------------------------------------------------------------
+   三种字体角色（docs/视觉定位.md §5）：
+   - serif  展示衬线：只用于品牌大字（落地页主标题、登录页品牌字、报告封面、空状态金句）
+   - sans   界面黑体：导航、正文、表单、表格、按钮、标签
+   - mono   数据等宽：日期、指标数字、编号、时间轴节点、代码
+   字重只用 400 / 500 / 600，中文不使用斜体。
+
+   全部使用 Web Safe Fonts / 系统预装字体，不声明 @font-face、不下载任何字体文件：
+   - 拉丁先取各平台预装字体（Arial / Helvetica / Georgia / Times New Roman / Consolas / Courier New）
+   - 中文回退到系统内置中文字体（macOS 苹方、Windows 微软雅黑、Linux 文泉驿）
+   ========================================================================== */
+
+:root {
+  /* 字体家族：只用操作系统预装的 Web Safe Fonts，无网络请求、无额外字体加载 */
+  --font-serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  --font-sans: Arial, Helvetica, "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+  --font-mono: Consolas, "Courier New", "Liberation Mono", monospace;
+
+  /* 字号 / 行高阶梯（成对使用，见 styles/global.css 的 .text-* 工具类） */
+  --font-size-display-lg: 56px;
+  --line-height-display-lg: 64px;
+  --font-size-display: 36px;
+  --line-height-display: 44px;
+  --font-size-h1: 30px;
+  --line-height-h1: 40px;
+  --font-size-h2: 24px;
+  --line-height-h2: 32px;
+  --font-size-h3: 20px;
+  --line-height-h3: 28px;
+  --font-size-title: 16px;
+  --line-height-title: 24px;
+  --font-size-body-lg: 16px;
+  --line-height-body-lg: 26px;
+  --font-size-body: 14px;
+  --line-height-body: 22px;
+  --font-size-small: 13px;
+  --line-height-small: 20px;
+  --font-size-caption: 12px;
+  --line-height-caption: 18px;
+
+  /* 字重：只用 400 / 500 / 600 */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* 字距 */
+  --letter-spacing-tight: -0.01em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.04em;
+  --letter-spacing-caps: 0.08em;
+}

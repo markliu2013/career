@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Career · 视觉定位板</title>
+<!-- 仅使用 Web Safe Fonts / 系统预装字体，不加载任何外部字体 -->
+<style>
+  :root {
+    /* Pine */
+    --pine-50:#F1F7F3; --pine-100:#E1EEE7; --pine-200:#C4DCD0; --pine-300:#97C1AE; --pine-400:#649F87;
+    --pine-500:#3A8067; --pine-600:#1F5F4C; --pine-700:#184B3C; --pine-800:#133A2F; --pine-900:#0E2B23;
+    /* Stone */
+    --stone-50:#FAF8F4; --stone-100:#F4F1EA; --stone-200:#E8E3D9; --stone-300:#D6CFC2; --stone-400:#B3AB9C;
+    --stone-500:#8A8273; --stone-600:#746C5F; --stone-700:#504B42; --stone-800:#35312B; --stone-900:#1D1B18;
+    /* Brass */
+    --brass-50:#FBF5E9; --brass-100:#F6E9D0; --brass-200:#ECD3A4; --brass-300:#DFB772; --brass-400:#CD9A45;
+    --brass-500:#B47F2B; --brass-600:#936420; --brass-700:#744E1B;
+
+    /* Semantic (theme scoped) */
+    --bg: var(--stone-50);
+    --surface: #FFFFFF;
+    --surface-2: var(--stone-100);
+    --border: var(--stone-200);
+    --border-strong: var(--stone-300);
+    --text: var(--stone-900);
+    --text-2: var(--stone-700);
+    --text-3: var(--stone-600);
+    --text-disabled: var(--stone-400);
+    --primary: var(--pine-600);
+    --primary-hover: var(--pine-700);
+    --primary-soft: var(--pine-50);
+    --on-primary: #FAF8F4;
+    --btn-bg: var(--pine-600);
+    --btn-bg-hover: var(--pine-700);
+    --btn-text: #FAF8F4;
+    --accent: var(--brass-500);
+    --accent-text: var(--brass-700);
+    --accent-soft: var(--brass-100);
+    --success:#1E7550; --success-bg:#E8F4EE; --success-border:#BFDDCC;
+    --warning:#96631A; --warning-bg:#FAF0DC; --warning-border:#EAD3A3;
+    --danger:#B23B2A;  --danger-bg:#FBEAE6;  --danger-border:#F0C7BE;
+    --info:#2C5D7C;    --info-bg:#E9F1F6;    --info-border:#C5D9E5;
+
+    --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-xl:16px; --radius-full:9999px;
+    --shadow-xs: 0 1px 2px rgba(29,27,24,.04);
+    --shadow-sm: 0 1px 3px rgba(29,27,24,.06), 0 1px 2px rgba(29,27,24,.04);
+    --shadow-lg: 0 16px 40px rgba(29,27,24,.16);
+    --font-serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+    --font-sans: Arial, Helvetica, "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
+    --font-mono: Consolas, "Courier New", "Liberation Mono", monospace;
+  }
+  [data-theme="dark"] {
+    --bg:#161513; --surface:#1F1D1A; --surface-2:#272420;
+    --border:#35312B; --border-strong:#48423A;
+    --text:#F2EEE6; --text-2:#B3AB9D; --text-3:#8A8377; --text-disabled:#6A6459;
+    --primary:#5FA88C; --primary-hover:#74B99E; --primary-soft:#1B2E27; --on-primary:#0E2B23;
+    --btn-bg:#3A8067; --btn-bg-hover:#438E74; --btn-text:#FAF8F4;
+    --accent:#DFB772; --accent-text:#DFB772; --accent-soft:#3A2F1C;
+    --success:#6FC79B; --success-bg:#1B2E25; --success-border:#2C4C3D;
+    --warning:#E0B25E; --warning-bg:#302617; --warning-border:#4D3D22;
+    --danger:#E58A79;  --danger-bg:#33201C;  --danger-border:#55322B;
+    --info:#86B6D3;    --info-bg:#1C2A33;    --info-border:#2F4757;
+    --shadow-xs: 0 1px 2px rgba(0,0,0,.3);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.35);
+    --shadow-lg: 0 16px 40px rgba(0,0,0,.5);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-sans); font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    transition: background .2s ease, color .2s ease;
+  }
+  ::selection { background: var(--primary-soft); color: var(--primary); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+
+  /* Top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar .wrap { display: flex; align-items: center; gap: 14px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 500; letter-spacing: -.01em; }
+  .brand small { color: var(--text-3); font-weight: 400; font-size: 12px; letter-spacing: .04em; margin-left: 4px; }
+  .mark { width: 26px; height: 26px; color: var(--primary); flex: none; }
+  .mark .spark { fill: var(--accent); }
+  .spacer { flex: 1; }
+  .theme-btn {
+    font: 500 12px/1 var(--font-sans); color: var(--text-2); background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-md); padding: 9px 14px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .theme-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .theme-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(to bottom, transparent 0 55px, var(--border) 55px 56px);
+    opacity: .45;
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.7), transparent 70%);
+            mask-image: linear-gradient(to right, rgba(0,0,0,.7), transparent 70%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.5fr .9fr; gap: 64px; padding-top: 92px; padding-bottom: 96px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .12em; color: var(--text-3); text-transform: uppercase; }
+  .hero h1 {
+    font-family: var(--font-serif); font-weight: 600; font-size: clamp(46px, 6vw, 76px); line-height: 1.14;
+    letter-spacing: .01em; margin: 22px 0 26px; text-wrap: balance;
+  }
+  .hero h1 .dot { color: var(--accent); }
+  .hero .lead { font-size: 17px; line-height: 1.85; color: var(--text-2); max-width: 34em; margin: 0 0 30px; }
+  .hero .lead strong { color: var(--text); font-weight: 600; }
+  .tagrow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12px; line-height: 1; padding: 7px 11px; border-radius: var(--radius-full);
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .tag .tdot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+  .tag.brass .tdot { background: var(--accent); }
+
+  .hero-card {
+    align-self: end; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl);
+    padding: 26px 26px 24px; box-shadow: var(--shadow-sm); position: relative;
+  }
+  .hero-card .bigmark { width: 76px; height: 76px; color: var(--primary); display: block; margin-bottom: 20px; }
+  .hero-card .wordmark { font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+  .hero-card .wordmark-sub { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); letter-spacing: .1em; margin-top: 2px; }
+  .hero-card hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0 16px; }
+  .hero-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; font-size: 12.5px; }
+  .hero-card dt { color: var(--text-3); }
+  .hero-card dd { margin: 0; color: var(--text-2); text-align: right; font-family: var(--font-mono); font-size: 12px; }
+
+  /* Section */
+  section { padding: 76px 0; border-bottom: 1px solid var(--border); }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 12px; }
+  .sec-no { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); letter-spacing: .08em; }
+  .sec-head h2 { font-family: var(--font-sans); font-weight: 600; font-size: 26px; letter-spacing: -.01em; margin: 0; line-height: 1.3; }
+  .sec-lede { color: var(--text-2); max-width: 44em; margin: 0 0 38px; font-size: 15px; }
+  .sec-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--text-3); text-transform: uppercase; margin: 40px 0 14px; }
+
+  /* Quote */
+  .quote {
+    font-family: var(--font-serif); font-size: clamp(24px, 3vw, 34px); line-height: 1.55; font-weight: 600;
+    margin: 0 0 34px; padding-left: 26px; border-left: 3px solid var(--primary); text-wrap: balance;
+  }
+  .quote em { font-style: normal; color: var(--primary); }
+  .persona-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .persona {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px 20px 18px;
+  }
+  .persona .pct { font-family: var(--font-mono); font-size: 12px; color: var(--text-3); }
+  .persona h3 { margin: 8px 0 2px; font-size: 16px; font-weight: 600; }
+  .persona .en { font-size: 11.5px; letter-spacing: .05em; color: var(--text-3); text-transform: uppercase; font-family: var(--font-mono); }
+  .persona p { margin: 12px 0 0; font-size: 13px; line-height: 1.7; color: var(--text-2); }
+  .isnot { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  .isnot div { border-top: 1px solid var(--border-strong); padding-top: 12px; font-size: 13px; color: var(--text-2); }
+  .isnot span { display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; color: var(--text-3); margin-bottom: 4px; }
+  .isnot b { color: var(--text); font-weight: 600; }
+
+  /* Color */
+  .color-hero { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 16px; margin-bottom: 10px; }
+  .swatch-card { border-radius: var(--radius-xl); padding: 24px; border: 1px solid var(--border); min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; }
+  .swatch-card .sc-name { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .swatch-card .sc-hex { font-family: var(--font-mono); font-size: 12.5px; opacity: .82; margin-top: 2px; }
+  .swatch-card .sc-role { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; opacity: .72; }
+  .swatch-card p { margin: 12px 0 0; font-size: 13px; line-height: 1.7; opacity: .92; }
+  .sc-pine { background: var(--pine-600); color: #FAF8F4; border-color: transparent; }
+  .sc-paper { background: var(--surface); color: var(--text); }
+  .sc-paper .paper-chip { height: 46px; border-radius: var(--radius-md); border: 1px solid var(--border); background: linear-gradient(90deg, var(--stone-50) 0 33%, var(--stone-200) 33% 66%, var(--stone-900) 66% 100%); margin-bottom: 16px; }
+  .sc-brass { background: var(--brass-500); color: #FBF5E9; border-color: transparent; }
+
+  .ramps { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
+  .ramp-row { display: grid; grid-template-columns: 116px 1fr; align-items: stretch; border-top: 1px solid var(--border); }
+  .ramp-row:first-child { border-top: 0; }
+  .ramp-name { padding: 14px 16px; font-size: 12.5px; font-weight: 500; color: var(--text-2); display: flex; flex-direction: column; justify-content: center; }
+  .ramp-name small { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-3); letter-spacing: .04em; }
+  .ramp-cells { display: grid; grid-template-columns: repeat(10, 1fr); }
+  .cell { padding: 0 0 10px; }
+  .cell .chip { height: 52px; }
+  .cell .val { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-3); text-align: center; padding-top: 6px; letter-spacing: 0; }
+
+  .semantic-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .sem { border-radius: var(--radius-md); padding: 12px 14px; border: 1px solid; display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 500; }
+  .sem .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+  .sem small { font-family: var(--font-mono); font-weight: 400; opacity: .8; margin-left: auto; font-size: 10.5px; }
+  .sem.success { color: var(--success); background: var(--success-bg); border-color: var(--success-border); }
+  .sem.warning { color: var(--warning); background: var(--warning-bg); border-color: var(--warning-border); }
+  .sem.danger  { color: var(--danger);  background: var(--danger-bg);  border-color: var(--danger-border); }
+  .sem.info    { color: var(--info);    background: var(--info-bg);    border-color: var(--info-border); }
+
+  .ratio-block { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: center; margin-top: 26px; padding-top: 26px; border-top: 1px dashed var(--border-strong); }
+  .ratio-bar { display: flex; height: 54px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); }
+  .ratio-bar div { display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11px; }
+  .rb-neutral { width: 70%; background: var(--surface-2); color: var(--text-2); }
+  .rb-pine { width: 20%; background: var(--pine-600); color: #FAF8F4; }
+  .rb-brass { width: 5%; background: var(--brass-500); color: #FBF5E9; }
+  .rb-sem { width: 5%; background: var(--surface); color: var(--text-3); }
+  .ratio-legend { display: grid; gap: 6px; font-size: 12.5px; color: var(--text-2); }
+  .ratio-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .ratio-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  .ratio-legend b { color: var(--text); font-weight: 500; }
+
+  .dark-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .dchip { border-radius: var(--radius-md); padding: 12px 14px; font-size: 12px; display: flex; flex-direction: column; gap: 2px; border: 1px solid; }
+  .dchip code { font-family: var(--font-mono); font-size: 11px; opacity: .8; }
+
+  /* Typography */
+  .type-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+  .type-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px 28px; }
+  .type-card .role { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; color: var(--text-3); text-transform: uppercase; display: flex; justify-content: space-between; gap: 12px; }
+  .type-serif { font-family: var(--font-serif); font-weight: 600; font-size: clamp(30px, 4vw, 46px); line-height: 1.3; margin: 18px 0 10px; letter-spacing: .01em; }
+  .type-sans { font-size: 16px; line-height: 1.9; color: var(--text-2); margin: 16px 0 0; }
+  .type-sans strong { color: var(--text); font-weight: 600; }
+  .type-mono { font-family: var(--font-mono); font-size: 15px; line-height: 1.9; margin: 18px 0 0; color: var(--text); font-variant-numeric: tabular-nums; }
+  .type-mono .muted { color: var(--text-3); }
+  .type-mono .brass { color: var(--accent-text); }
+  .type-mono .pine { color: var(--primary); }
+  .scale-table { margin-top: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
+  .scale-row { display: grid; grid-template-columns: 110px 1fr 210px; align-items: baseline; padding: 12px 18px; border-top: 1px solid var(--border); gap: 18px; }
+  .scale-row:first-child { border-top: 0; }
+  .scale-row .tok { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
+  .scale-row .spec { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); text-align: right; }
+  .scale-row .demo { line-height: 1.25; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Logo */
+  .logo-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+  .logo-tile { border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; }
+  .logo-tile.dark { background: #1F1D1A; border-color: #35312B; color: #F2EEE6; }
+  .logo-lockup { display: flex; align-items: center; gap: 14px; }
+  .logo-lockup .wordmark { font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+  .logo-sizes { display: flex; align-items: flex-end; gap: 22px; margin-top: 24px; color: var(--primary); }
+  .logo-tile.dark .mark { color: #FAF8F4; }
+  .logo-tile.dark .mark .spark { fill: #DFB772; }
+  .logo-note { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--text-3); margin-top: 16px; }
+
+  /* UI samples */
+  .ui-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ui-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 26px; }
+  .ui-card .ui-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; color: var(--text-3); text-transform: uppercase; margin-bottom: 18px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn {
+    font: 500 13px/1 var(--font-sans); padding: 10px 16px; height: 38px; border-radius: var(--radius-md);
+    border: 1px solid transparent; display: inline-flex; align-items: center; gap: 8px; cursor: default;
+  }
+  .btn-primary { background: var(--btn-bg); color: var(--btn-text); }
+  .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+  .btn-ghost { background: transparent; color: var(--text-2); }
+  .btn-danger { background: transparent; color: var(--danger); border-color: var(--danger-border); }
+  .btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  .field { display: grid; gap: 7px; margin-bottom: 14px; }
+  .field label { font-size: 12.5px; font-weight: 500; color: var(--text-2); }
+  .field .input {
+    height: 40px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface);
+    display: flex; align-items: center; padding: 0 12px; font-size: 14px; color: var(--text);
+  }
+  .field .input.focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .field .hint { font-size: 12px; color: var(--text-3); }
+  .field .hint .mdot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; }
+
+  .asset { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; background: var(--surface); box-shadow: var(--shadow-xs); }
+  .asset-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .asset-date { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .badge-brass { font-size: 11px; font-weight: 500; color: var(--accent-text); background: var(--accent-soft); border-radius: var(--radius-full); padding: 3px 9px; }
+  .asset h4 { margin: 8px 0 6px; font-size: 16px; font-weight: 600; }
+  .asset p { margin: 0 0 14px; font-size: 13px; line-height: 1.75; color: var(--text-2); }
+  .asset-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .xtag { font-size: 11.5px; padding: 3px 9px; border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text-2); }
+  .prov { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-3); border-top: 1px dashed var(--border); padding-top: 12px; width: 100%; }
+  .prov .pdot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+  .prov u { text-decoration-color: var(--border-strong); text-underline-offset: 3px; color: var(--text-2); }
+
+  .radius-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .radius-box { flex: 1; min-width: 88px; border: 1px solid var(--border-strong); background: var(--surface-2); height: 58px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-2); }
+
+  /* Principles */
+  .principles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .pr { border-top: 2px solid var(--primary); padding-top: 14px; }
+  .pr .n { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
+  .pr h3 { font-size: 14.5px; margin: 6px 0 6px; font-weight: 600; }
+  .pr p { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--text-2); }
+  .dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 34px; }
+  .dd { border-radius: var(--radius-lg); padding: 22px 24px; font-size: 13px; line-height: 1.75; }
+  .dd h3 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+  .dd ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .dd li { padding-left: 16px; position: relative; color: var(--text-2); }
+  .dd li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 1px; }
+  .dd.do { background: var(--surface); border: 1px solid var(--border); }
+  .dd.do li::before { background: var(--primary); }
+  .dd.dont { background: var(--surface-2); border: 1px solid var(--border); }
+  .dd.dont li::before { background: var(--danger); opacity: .7; }
+  .dd.dont h3 { color: var(--text-2); }
+
+  footer { padding: 40px 0 64px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; flex-wrap: wrap; font-size: 12.5px; color: var(--text-3); }
+  footer code { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-2); }
+  footer .fl { display: flex; align-items: center; gap: 10px; }
+  footer .mark { width: 18px; height: 18px; }
+
+  @media (max-width: 960px) {
+    .wrap { padding: 0 24px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; padding-top: 64px; padding-bottom: 64px; }
+    .persona-grid, .isnot { grid-template-columns: repeat(2, 1fr); }
+    .color-hero { grid-template-columns: 1fr 1fr; }
+    .sc-pine { grid-column: 1 / -1; }
+    .type-grid, .ui-grid, .dodont { grid-template-columns: 1fr; }
+    .logo-grid { grid-template-columns: 1fr 1fr; }
+    .logo-grid .logo-tile:first-child { grid-column: 1 / -1; }
+    .principles { grid-template-columns: repeat(2, 1fr); }
+    .ratio-block { grid-template-columns: 1fr; }
+    .dark-chips, .semantic-row { grid-template-columns: repeat(2, 1fr); }
+    .ramp-row { grid-template-columns: 84px 1fr; }
+    .scale-row { grid-template-columns: 90px 1fr; }
+    .scale-row .spec { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="career-mark" viewBox="0 0 48 48">
+      <rect x="9" y="31" width="30" height="5" rx="2.5" fill="currentColor"/>
+      <rect x="9" y="22" width="22" height="5" rx="2.5" fill="currentColor" opacity=".72"/>
+      <rect x="9" y="13" width="14" height="5" rx="2.5" fill="currentColor" opacity=".46"/>
+      <circle class="spark" cx="35" cy="15.5" r="3.6" fill="var(--accent)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" aria-hidden="true"><use href="#career-mark"/></svg>
+      Career <small>视觉定位板 · Brand Guidelines v1</small>
+    </div>
+    <div class="spacer"></div>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="切换深浅色预览">
+      <span class="theme-dot"></span><span id="themeLabel">深色预览</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Modern Archive · Calm Ledger — 2026.12</div>
+      <h1>把经历，变成资产<span class="dot">。</span></h1>
+      <p class="lead">一个沉稳、可信、<strong>属于你个人的「职业资产账本」</strong>。像一本被认真维护的私人档案：纸的温和、账本的秩序、常青的分量。</p>
+      <div class="tagrow">
+        <span class="tag"><span class="tdot"></span>沉稳可靠 · 40%</span>
+        <span class="tag"><span class="tdot"></span>克制专业 · 30%</span>
+        <span class="tag"><span class="tdot"></span>个人温度 · 20%</span>
+        <span class="tag brass"><span class="tdot"></span>清醒进取 · 10%</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <svg class="bigmark" aria-hidden="true"><use href="#career-mark"/></svg>
+      <div class="wordmark">Career</div>
+      <div class="wordmark-sub">PERSONAL CAREER OS</div>
+      <hr />
+      <dl>
+        <dt>主色</dt><dd>Pine · #1F5F4C</dd>
+        <dt>纸底</dt><dd>Paper · #FAF8F4</dd>
+        <dt>墨字</dt><dd>Ink · #1D1B18</dd>
+        <dt>点缀</dt><dd>Brass · #B47F2B</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- 01 定位 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">01</span><h2>定位与品牌性格</h2></div>
+    <p class="sec-lede">产品不是「一次生成简历」的工具，而是长期积累的职业数据资产账户。视觉要像资产账户一样有秩序、可追溯，像私人文档一样有温度。</p>
+    <blockquote class="quote">一位做过招聘、也转过行的<em>私人档案管理员</em>。<br/>不鸡血，不居高临下，关键时给一句稳的。</blockquote>
+    <div class="persona-grid">
+      <div class="persona">
+        <div class="pct">40%</div><h3>沉稳可靠</h3><div class="en">Grounded</div>
+        <p>有据可查、不夸张、长期主义。账本式对齐与清晰层级，少动效。</p>
+      </div>
+      <div class="persona">
+        <div class="pct">30%</div><h3>克制专业</h3><div class="en">Restrained</div>
+        <p>留白、精确、不堆装饰。单一主色、细边框替代重阴影。</p>
+      </div>
+      <div class="persona">
+        <div class="pct">20%</div><h3>个人温度</h3><div class="en">Personal</div>
+        <p>「属于你」，不是「公司的系统」。暖纸底、墨色字、平实的文案。</p>
+      </div>
+      <div class="persona">
+        <div class="pct">10%</div><h3>清醒进取</h3><div class="en">Aspiring</div>
+        <p>在变好，但不喊口号。松绿进度、琥珀里程碑、克制的成长可视化。</p>
+      </div>
+    </div>
+    <div class="isnot">
+      <div><span>NOT</span>招聘平台<br/><b>不制造焦虑</b></div>
+      <div><span>NOT</span>简历模板站<br/><b>不靠花哨模板</b></div>
+      <div><span>NOT</span>AI 聊天玩具<br/><b>不做紫色科幻</b></div>
+      <div><span>NOT</span>Notion 克隆<br/><b>不做无性格白板</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 色彩 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">02</span><h2>色彩定位</h2></div>
+    <p class="sec-lede">暖纸中性色打底，深松绿承担品牌与关键动作，琥珀铜只做「价值 / 里程碑」的小面积点亮。整体配比 70 / 20 / 5 / 5。</p>
+    <div class="color-hero">
+      <div class="swatch-card sc-pine">
+        <div>
+          <div class="sc-role">Primary · 品牌主色</div>
+          <div class="sc-name">常青 Pine</div>
+          <div class="sc-hex">#1F5F4C · pine-600</div>
+        </div>
+        <p>常青、生长、沉淀。像私人银行年报的深绿：可信、有溢价感，却不冷漠；避开被蓝与紫占满的赛道。</p>
+      </div>
+      <div class="swatch-card sc-paper">
+        <div class="paper-chip"></div>
+        <div>
+          <div class="sc-role">Neutral · 纸与墨</div>
+          <div class="sc-name">暖石 Paper / Ink</div>
+          <div class="sc-hex">#FAF8F4 · #1D1B18</div>
+        </div>
+        <p>纸的温和替代冷灰，墨色替代纯黑。长时间阅读更轻，也更像「自己的档案」。</p>
+      </div>
+      <div class="swatch-card sc-brass">
+        <div>
+          <div class="sc-role">Accent · 点缀色</div>
+          <div class="sc-name">琥珀铜 Brass</div>
+          <div class="sc-hex">#B47F2B · brass-500</div>
+        </div>
+        <p>只给成果、里程碑与来源追溯点，面积 ≤ 5%。一处界面通常只出现一个琥珀点。</p>
+      </div>
+    </div>
+
+    <div class="sec-label">Primitive Ramps · 初版色阶锚点</div>
+    <div class="ramps">
+      <div class="ramp-row">
+        <div class="ramp-name">Pine<small>50 → 900</small></div>
+        <div class="ramp-cells">
+          <div class="cell"><div class="chip" style="background:#F1F7F3"></div><div class="val">F1F7F3</div></div>
+          <div class="cell"><div class="chip" style="background:#E1EEE7"></div><div class="val">E1EEE7</div></div>
+          <div class="cell"><div class="chip" style="background:#C4DCD0"></div><div class="val">C4DCD0</div></div>
+          <div class="cell"><div class="chip" style="background:#97C1AE"></div><div class="val">97C1AE</div></div>
+          <div class="cell"><div class="chip" style="background:#649F87"></div><div class="val">649F87</div></div>
+          <div class="cell"><div class="chip" style="background:#3A8067"></div><div class="val">3A8067</div></div>
+          <div class="cell"><div class="chip" style="background:#1F5F4C"></div><div class="val">1F5F4C</div></div>
+          <div class="cell"><div class="chip" style="background:#184B3C"></div><div class="val">184B3C</div></div>
+          <div class="cell"><div class="chip" style="background:#133A2F"></div><div class="val">133A2F</div></div>
+          <div class="cell"><div class="chip" style="background:#0E2B23"></div><div class="val">0E2B23</div></div>
+        </div>
+      </div>
+      <div class="ramp-row">
+        <div class="ramp-name">Stone<small>50 → 900</small></div>
+        <div class="ramp-cells">
+          <div class="cell"><div class="chip" style="background:#FAF8F4"></div><div class="val">FAF8F4</div></div>
+          <div class="cell"><div class="chip" style="background:#F4F1EA"></div><div class="val">F4F1EA</div></div>
+          <div class="cell"><div class="chip" style="background:#E8E3D9"></div><div class="val">E8E3D9</div></div>
+          <div class="cell"><div class="chip" style="background:#D6CFC2"></div><div class="val">D6CFC2</div></div>
+          <div class="cell"><div class="chip" style="background:#B3AB9C"></div><div class="val">B3AB9C</div></div>
+          <div class="cell"><div class="chip" style="background:#8A8273"></div><div class="val">8A8273</div></div>
+          <div class="cell"><div class="chip" style="background:#746C5F"></div><div class="val">746C5F</div></div>
+          <div class="cell"><div class="chip" style="background:#504B42"></div><div class="val">504B42</div></div>
+          <div class="cell"><div class="chip" style="background:#35312B"></div><div class="val">35312B</div></div>
+          <div class="cell"><div class="chip" style="background:#1D1B18"></div><div class="val">1D1B18</div></div>
+        </div>
+      </div>
+      <div class="ramp-row">
+        <div class="ramp-name">Brass<small>50 → 700</small></div>
+        <div class="ramp-cells">
+          <div class="cell"><div class="chip" style="background:#FBF5E9"></div><div class="val">FBF5E9</div></div>
+          <div class="cell"><div class="chip" style="background:#F6E9D0"></div><div class="val">F6E9D0</div></div>
+          <div class="cell"><div class="chip" style="background:#ECD3A4"></div><div class="val">ECD3A4</div></div>
+          <div class="cell"><div class="chip" style="background:#DFB772"></div><div class="val">DFB772</div></div>
+          <div class="cell"><div class="chip" style="background:#CD9A45"></div><div class="val">CD9A45</div></div>
+          <div class="cell"><div class="chip" style="background:#B47F2B"></div><div class="val">B47F2B</div></div>
+          <div class="cell"><div class="chip" style="background:#936420"></div><div class="val">936420</div></div>
+          <div class="cell"><div class="chip" style="background:#744E1B"></div><div class="val">744E1B</div></div>
+          <div class="cell"><div class="chip" style="background:transparent"></div><div class="val">—</div></div>
+          <div class="cell"><div class="chip" style="background:transparent"></div><div class="val">—</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-label">Semantic · 仅用于状态</div>
+    <div class="semantic-row">
+      <div class="sem success"><span class="dot"></span>Success 成功<small>#1E7550</small></div>
+      <div class="sem warning"><span class="dot"></span>Warning 待补充<small>#96631A</small></div>
+      <div class="sem danger"><span class="dot"></span>Danger 错误<small>#B23B2A</small></div>
+      <div class="sem info"><span class="dot"></span>Info 说明<small>#2C5D7C</small></div>
+    </div>
+
+    <div class="ratio-block">
+      <div class="ratio-bar" aria-label="色彩配比 70/20/5/5">
+        <div class="rb-neutral">中性 70%</div>
+        <div class="rb-pine">松绿 20%</div>
+        <div class="rb-brass">5%</div>
+        <div class="rb-sem">5%</div>
+      </div>
+      <div class="ratio-legend">
+        <span><i style="background:var(--surface-2);border:1px solid var(--border-strong)"></i><b>中性色 ~70%</b>　纸、墨、边框、留白</span>
+        <span><i style="background:var(--pine-600)"></i><b>品牌松绿 ~20%</b>　主按钮、链接、选中、图表主系列</span>
+        <span><i style="background:var(--brass-500)"></i><b>琥珀铜 ≤5%</b>　成果、里程碑、来源点</span>
+        <span><i style="background:var(--info)"></i><b>语义色 ≤5%</b>　只表达状态，不做装饰</span>
+      </div>
+    </div>
+
+    <div class="sec-label">Dark Mode · 夜读（点击右上角切换全页预览）</div>
+    <div class="dark-chips">
+      <div class="dchip" style="background:#161513;color:#F2EEE6;border-color:#35312B">bg-page<code>#161513</code></div>
+      <div class="dchip" style="background:#1F1D1A;color:#F2EEE6;border-color:#35312B">bg-container<code>#1F1D1A</code></div>
+      <div class="dchip" style="background:#1B2E27;color:#5FA88C;border-color:#2C4C3D">primary<code>#5FA88C</code></div>
+      <div class="dchip" style="background:#3A2F1C;color:#DFB772;border-color:#4D3D22">accent<code>#DFB772</code></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 字体 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">03</span><h2>字体与排版</h2></div>
+    <p class="sec-lede">三角色分工：宋体负责被记住（品牌大字），黑体负责好用（界面），等宽负责可信（数字与日期）。衬线只在品牌时刻出现，产品功能界面保持黑体。</p>
+    <div class="type-grid">
+      <div class="type-card">
+        <div class="role"><span>Display · 展示衬线</span><span>Georgia / Times New Roman + Songti SC / SimSun</span></div>
+        <div class="type-serif">把经历，<br/>变成资产<span style="color:var(--accent)">。</span></div>
+        <p class="type-sans" style="font-size:13px">落地页主标题、登录页品牌字、报告封面、空状态金句。每屏最多一处，不进入密集界面。</p>
+      </div>
+      <div class="type-card">
+        <div class="role"><span>UI · 界面黑体</span><span>Arial / Helvetica + PingFang SC / Microsoft YaHei</span></div>
+        <p class="type-sans">你的<strong>职业经历</strong>不再散落在旧简历、周报和记忆里。每次记录都会整理成结构化资产，并标明来源，随时可以回到原文核对。</p>
+        <div class="role" style="margin-top:22px"><span>Data · 等宽</span><span>Consolas / Courier New 400 / 500</span></div>
+        <p class="type-mono"><span class="muted">2024.03 — 2024.09</span>　<span class="pine">12</span> 个项目　<span class="brass">+37%</span> 匹配度</p>
+      </div>
+    </div>
+    <div class="scale-table">
+      <div class="scale-row"><span class="tok">display</span><span class="demo" style="font-family:var(--font-serif);font-weight:600;font-size:36px;line-height:1.2">把经历，变成资产。</span><span class="spec">36 / 44 · Serif 600</span></div>
+      <div class="scale-row"><span class="tok">h1</span><span class="demo" style="font-size:30px;line-height:1.3;font-weight:600">职业资产</span><span class="spec">30 / 40 · 600</span></div>
+      <div class="scale-row"><span class="tok">h2</span><span class="demo" style="font-size:24px;line-height:1.33;font-weight:600">项目经历</span><span class="spec">24 / 32 · 600</span></div>
+      <div class="scale-row"><span class="tok">title</span><span class="demo" style="font-size:16px;font-weight:600">支付网关重构</span><span class="spec">16 / 24 · 600</span></div>
+      <div class="scale-row"><span class="tok">body-lg</span><span class="demo" style="font-size:16px;line-height:1.6">阅读型正文与 AI 对话：中文行高 1.6–1.75。</span><span class="spec">16 / 26 · 400</span></div>
+      <div class="scale-row"><span class="tok">body</span><span class="demo" style="font-size:14px">默认界面正文与控件：14 / 22 · 400</span><span class="spec">14 / 22 · 400</span></div>
+      <div class="scale-row"><span class="tok">caption</span><span class="demo" style="font-size:12px;color:var(--text-3);letter-spacing:.04em">PROJECT · 2024.03 — 2024.09</span><span class="spec">12 / 18 · Mono</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Logo -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">04</span><h2>Logo 与识别元素</h2></div>
+    <p class="sec-lede">「年轮 / 阶梯」：三条逐渐变短的圆角横杠，是堆叠的档案层、年轮，也是向上的阶梯；右上一颗琥珀点，是当前的你、也是下一个里程碑。</p>
+    <div class="logo-grid">
+      <div class="logo-tile">
+        <div>
+          <div class="logo-lockup">
+            <svg class="mark" style="width:56px;height:56px" aria-hidden="true"><use href="#career-mark"/></svg>
+            <div>
+              <div class="wordmark">Career</div>
+              <div class="logo-note" style="margin-top:2px">HORIZONTAL LOCKUP · 默认</div>
+            </div>
+          </div>
+        </div>
+        <div class="logo-sizes">
+          <svg class="mark" style="width:72px;height:72px" aria-hidden="true"><use href="#career-mark"/></svg>
+          <svg class="mark" style="width:48px;height:48px" aria-hidden="true"><use href="#career-mark"/></svg>
+          <svg class="mark" style="width:32px;height:32px" aria-hidden="true"><use href="#career-mark"/></svg>
+          <svg class="mark" style="width:20px;height:20px" aria-hidden="true"><use href="#career-mark"/></svg>
+        </div>
+      </div>
+      <div class="logo-tile dark">
+        <svg class="mark" style="width:52px;height:52px;color:#FAF8F4" aria-hidden="true"><use href="#career-mark"/></svg>
+        <div class="logo-note" style="color:#8A8377">深底反白版 · 横杠纸白，琥珀保留</div>
+      </div>
+      <div class="logo-tile">
+        <div style="display:grid;gap:12px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--text-2)"><svg class="mark" style="width:22px;height:22px;color:var(--text)" aria-hidden="true"><use href="#career-mark"/></svg>单色墨版</div>
+          <div style="height:1px;background:repeating-linear-gradient(90deg,var(--border-strong) 0 6px,transparent 6px 12px)"></div>
+          <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-3);letter-spacing:.06em;line-height:1.9">LEDGER RULES<br/>账本细线 · 1px 暖石 · 低透明度<br/>用于封面与空状态底纹</div>
+        </div>
+        <div class="logo-note">禁止拉伸 / 渐变 / 投影 / 移动琥珀点</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 界面气质 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">05</span><h2>界面气质示意</h2></div>
+    <p class="sec-lede">下面的元素全部读取同一套 CSS 变量：按钮 8px 圆角、卡片 12px、边框优先、阴影极轻；日期用等宽，来源用琥珀点标出。</p>
+    <div class="ui-grid">
+      <div class="ui-card">
+        <div class="ui-label">Buttons &amp; Focus</div>
+        <div class="btn-row">
+          <span class="btn btn-primary">记录一段经历</span>
+          <span class="btn btn-secondary">导入旧简历</span>
+          <span class="btn btn-ghost">稍后再说</span>
+          <span class="btn btn-danger">删除</span>
+        </div>
+        <div style="height:26px"></div>
+        <div class="ui-label">Input</div>
+        <div class="field">
+          <label>项目名称</label>
+          <div class="input focus">支付网关重构</div>
+          <div class="hint"><span class="mdot"></span>已根据对话整理，写入了开始与结束时间</div>
+        </div>
+        <div class="field">
+          <label>所属公司</label>
+          <div class="input" style="color:var(--text-disabled)">选择或新建公司</div>
+        </div>
+        <div class="ui-label" style="margin-top:26px">Radius</div>
+        <div class="radius-row">
+          <div class="radius-box" style="border-radius:4px">4 sm</div>
+          <div class="radius-box" style="border-radius:8px">8 md</div>
+          <div class="radius-box" style="border-radius:12px">12 lg</div>
+          <div class="radius-box" style="border-radius:16px">16 xl</div>
+        </div>
+      </div>
+      <div class="ui-card" style="background:var(--surface-2)">
+        <div class="ui-label">Business Component · 职业资产卡</div>
+        <div class="asset">
+          <div class="asset-top">
+            <span class="asset-date">PROJECT · 2024.03 — 2024.09</span>
+            <span class="badge-brass">成果 · 可量化</span>
+          </div>
+          <h4>支付网关重构</h4>
+          <p>主导旧支付链路拆分与限流改造，核心接口 P99 从 820ms 降到 240ms，支撑大促峰值 3 倍流量。</p>
+          <div class="asset-tags">
+            <span class="xtag">Java</span><span class="xtag">Spring Boot</span><span class="xtag">稳定性</span><span class="xtag">技术领导力</span>
+          </div>
+          <div class="prov"><span class="pdot"></span>来源：<u>2024 年度绩效复盘</u> · 对话记录（已确认）</div>
+        </div>
+        <div class="ui-label" style="margin-top:26px">Timeline · 账本秩序</div>
+        <div style="border-left:1px solid var(--border-strong);padding-left:18px;display:grid;gap:14px">
+          <div style="position:relative"><span style="position:absolute;left:-23px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--primary)"></span><div style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-3)">2024.06</div><div style="font-size:13.5px;font-weight:500">晋升高级工程师</div></div>
+          <div style="position:relative"><span style="position:absolute;left:-23px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--accent)"></span><div style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-3)">2024.09</div><div style="font-size:13.5px;font-weight:500">支付网关重构上线　<span style="color:var(--accent-text);font-weight:500">第 12 项成果</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 原则 -->
+<section style="border-bottom:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">06</span><h2>设计原则与反模式</h2></div>
+    <p class="sec-lede">五条原则约束所有页面；右侧反模式是明确的红线，任何业务页面都不得越过。</p>
+    <div class="principles">
+      <div class="pr"><div class="n">01</div><h3>内容先于装饰</h3><p>界面让位于用户的经历与文字，任何抢注意力的装饰都删掉。</p></div>
+      <div class="pr"><div class="n">02</div><h3>可信先于惊艳</h3><p>AI 的结论可回到来源、可修改、可删除；证据感 > 动效。</p></div>
+      <div class="pr"><div class="n">03</div><h3>秩序即质感</h3><p>对齐、间距、字重层级、一致的边框，比阴影与渐变更高级。</p></div>
+      <div class="pr"><div class="n">04</div><h3>安静的正反馈</h3><p>每次记录立刻给出小而确定的回报，小面积点亮，不喧哗。</p></div>
+      <div class="pr"><div class="n">05</div><h3>长期耐看</h3><p>三年后仍不过时；深浅色、键盘可达、对比度同等对待。</p></div>
+    </div>
+    <div class="dodont">
+      <div class="dd do">
+        <h3>我们会这样做</h3>
+        <ul>
+          <li>暖纸底 + 墨色字，卡片 1px 细边框 + 极轻暖阴影</li>
+          <li>一屏一个实心主按钮，松绿只给关键动作与品牌</li>
+          <li>琥珀点标出来源与里程碑，并写清「基于你确认过的内容」</li>
+          <li>品牌大字用宋体，界面用黑体，日期与指标用等宽对齐</li>
+          <li>文案平实具体：「没有保存成功，你写的内容还在。」</li>
+        </ul>
+      </div>
+      <div class="dd dont">
+        <h3>我们不会这样做</h3>
+        <ul>
+          <li>蓝紫渐变、AI 光晕、粒子、毛玻璃叠满屏</li>
+          <li>招聘平台式红点角标、倒计时、「急聘」焦虑氛围</li>
+          <li>全站 20px+ 大圆角、胶囊按钮泛滥、彩虹标签</li>
+          <li>冷灰底 + 纯黑字 + 通用蓝按钮的默认后台组合</li>
+          <li>3D 吉祥物、图库握手照、「一键逆袭」式文案</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <svg class="mark" aria-hidden="true"><use href="#career-mark"/></svg>
+      <span>Career 视觉定位板 v1 · 2026-12-20 · 依据 <code>docs/视觉定位.md</code></span>
+    </div>
+    <span>Modern Archive · Calm Ledger</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var label = document.getElementById('themeLabel');
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      label.textContent = next === 'dark' ? '浅色预览' : '深色预览';
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Card · 容器卡片
+   普通卡片优先 1px 边框 + 无阴影或 shadow-xs；不使用浮空卡片墙
+   ========================================================================== */
+
+.ds-card {
+  background: var(--card-bg);
+  color: var(--color-text-primary);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: var(--card-padding-md);
+  transition:
+    background-color var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.ds-card--sm {
+  padding: var(--card-padding-sm);
+}
+
+.ds-card--lg {
+  padding: var(--card-padding-lg);
+}
+
+.ds-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--card-section-gap);
+  margin-bottom: var(--card-section-gap);
+}
+
+.ds-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-header-gap);
+  min-width: 0;
+}
+
+.ds-card__title {
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-title);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.ds-card__subtitle {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  color: var(--color-text-tertiary);
+}
+
+.ds-card__extra {
+  flex: none;
+}
+
+.ds-card__footer {
+  margin-top: var(--card-section-gap);
+  padding-top: var(--card-section-gap);
+  border-top: 1px solid var(--color-border);
+}

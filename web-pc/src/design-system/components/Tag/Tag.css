@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Tag · 标签
+   ========================================================================== */
+
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  height: var(--tag-height-md);
+  padding: 0 var(--tag-padding-x-md);
+  font-family: var(--font-sans);
+  font-size: var(--tag-font-size);
+  line-height: 1;
+  font-weight: var(--tag-font-weight);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: var(--tag-radius);
+}
+
+.ds-tag--sm {
+  height: var(--tag-height-sm);
+  padding: 0 var(--tag-padding-x-sm);
+}
+
+.ds-tag__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+.ds-tag--neutral {
+  background: var(--tag-neutral-bg);
+  color: var(--tag-neutral-text);
+  border-color: var(--tag-neutral-border);
+}
+
+.ds-tag--primary {
+  background: var(--tag-primary-bg);
+  color: var(--tag-primary-text);
+  border-color: var(--tag-primary-border);
+}
+
+.ds-tag--accent {
+  background: var(--tag-accent-bg);
+  color: var(--tag-accent-text);
+  border-color: var(--tag-accent-border);
+}
+
+.ds-tag--success {
+  background: var(--tag-success-bg);
+  color: var(--tag-success-text);
+  border-color: var(--tag-success-border);
+}
+
+.ds-tag--warning {
+  background: var(--tag-warning-bg);
+  color: var(--tag-warning-text);
+  border-color: var(--tag-warning-border);
+}
+
+.ds-tag--danger {
+  background: var(--tag-danger-bg);
+  color: var(--tag-danger-text);
+  border-color: var(--tag-danger-border);
+}
+
+.ds-tag--info {
+  background: var(--tag-info-bg);
+  color: var(--tag-info-text);
+  border-color: var(--tag-info-border);
+}
