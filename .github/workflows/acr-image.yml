@@ -12,6 +12,7 @@ on:
       - 'web-pc/**'
       - 'Dockerfile'
       - 'entrypoint.sh'
+      - 'docker-compose.yml'
       - '.dockerignore'
       - '.github/workflows/acr-image.yml'
 
@@ -66,7 +67,8 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  # 镜像推送成功后，SSH 到服务器拉取同一个 sha 的镜像并重建容器。
+  # 镜像推送成功后，先把仓库的 docker-compose.yml 同步到服务器 /opt/career，
+  # 再 SSH 拉取同一个 sha 的镜像并重建容器。
   # 服务器无需提前 docker login：账号密码由 secrets 通过 envs 安全传入，
   # 并用 --password-stdin 避免密码出现在命令行或日志里。
   deploy:
@@ -74,6 +76,20 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 服务器端 compose 文件由 workflow 统一同步，避免手工复制导致端口/挂载与仓库漂移
+      - name: Sync docker-compose.yml to server
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          source: docker-compose.yml
+          target: /opt/career
+          overwrite: true
+
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1
         env:
