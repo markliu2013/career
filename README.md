@@ -31,6 +31,6 @@ AI 驱动的个人职业资产与求职管理平台。
 启动方式：
 
 ```bash
-cd backend && ./mvnw spring-boot:run    # 后端 :8080
+cd backend && ./mvnw spring-boot:run    # 后端 :8083
 cd web-pc && npm install && npm run dev # 前端 :5173，/api 代理到后端
 ```
