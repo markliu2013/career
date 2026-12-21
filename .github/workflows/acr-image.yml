@@ -80,14 +80,15 @@ jobs:
         uses: actions/checkout@v4
 
       # 服务器端 compose 文件由 workflow 统一同步，避免手工复制导致端口/挂载与仓库漂移
-      - name: Sync docker-compose.yml to server
+      # 先传到部署用户可写的 /tmp，再由 SSH 步骤安装到 /opt/career（该目录可能属于 root）
+      - name: Upload docker-compose.yml to server
         uses: appleboy/scp-action@v1
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           source: docker-compose.yml
-          target: /opt/career
+          target: /tmp/career-compose
           overwrite: true
 
       - name: Deploy via SSH
@@ -104,6 +105,18 @@ jobs:
           envs: ACR_REGISTRY,ACR_USERNAME,ACR_PASSWORD,TAG
           script: |
             set -e
+            # 把上传到 /tmp 的 compose 安装到 /opt/career：非 root 用户直接写会 Permission denied
+            COMPOSE_TMP=/tmp/career-compose/docker-compose.yml
+            if [ -w /opt/career ]; then
+              rm -f /opt/career/docker-compose.yml
+              cp "$COMPOSE_TMP" /opt/career/docker-compose.yml
+            elif sudo -n true 2>/dev/null; then
+              sudo -n cp "$COMPOSE_TMP" /opt/career/docker-compose.yml
+            else
+              echo "无法写入 /opt/career/docker-compose.yml，请在服务器执行: sudo chown -R \$USER /opt/career"
+              exit 1
+            fi
+            rm -rf /tmp/career-compose
             cd /opt/career
             printf '%s' "$ACR_PASSWORD" | docker login "$ACR_REGISTRY" --username "$ACR_USERNAME" --password-stdin
             export TAG
